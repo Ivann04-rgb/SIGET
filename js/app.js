@@ -11,6 +11,9 @@ const $ = (id) => document.getElementById(id);
 
 const formularioBusqueda = $("form-busqueda");
 const formularioPaciente = $("form-paciente");
+const formularioConsulta = $("form-consulta");
+const inputIdReserva = $("id-reserva");
+const resultadoConsulta = $("resultado-consulta");
 const selectProfesional = $("profesional");
 const inputFecha = $("fecha");
 const seccionHorarios = $("seccion-horarios");
@@ -386,6 +389,82 @@ $("nueva-reserva").addEventListener("click", () => {
 
     mostrarPaso(1);
     window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+formularioConsulta.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    resultadoConsulta.replaceChildren();
+    resultadoConsulta.className = "";
+
+    if (!formularioConsulta.reportValidity()) return;
+
+    const id = inputIdReserva.value.trim();
+
+    if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
+        resultadoConsulta.className = "mensaje";
+        mostrarMensaje(
+            resultadoConsulta,
+            "Ingresá un número de reserva válido."
+        );
+        return;
+    }
+
+    const boton = formularioConsulta.querySelector(
+        'button[type="submit"]'
+    );
+
+    if (boton) boton.disabled = true;
+
+    try {
+        const datos = await solicitarAPI(
+            `/api/reservas/${encodeURIComponent(id)}`
+        );
+
+        const reserva = datos.reserva;
+
+        resultadoConsulta.replaceChildren();
+        resultadoConsulta.className = "detalle-reserva";
+
+        agregarDatoResumen(
+            resultadoConsulta,
+            "Código de reserva",
+            String(reserva.id)
+        );
+        agregarDatoResumen(
+            resultadoConsulta,
+            "Paciente",
+            reserva.paciente
+        );
+        agregarDatoResumen(
+            resultadoConsulta,
+            "Profesional",
+            reserva.profesional
+        );
+        agregarDatoResumen(
+            resultadoConsulta,
+            "Especialidad",
+            reserva.especialidad
+        );
+        agregarDatoResumen(
+            resultadoConsulta,
+            "Fecha",
+            fechaLegible(reserva.fecha)
+        );
+        agregarDatoResumen(
+            resultadoConsulta,
+            "Horario",
+            reserva.hora
+        );
+
+    } catch (error) {
+        resultadoConsulta.replaceChildren();
+        resultadoConsulta.className = "mensaje";
+        mostrarMensaje(resultadoConsulta, error.message);
+
+    } finally {
+        if (boton) boton.disabled = false;
+    }
 });
 
 async function iniciarSIGET() {
