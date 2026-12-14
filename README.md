@@ -1,30 +1,29 @@
 # SIGET — Sistema de Gestión de Turnos Médicos
 
-SIGET es un prototipo web académico orientado a la gestión de turnos médicos para un centro médico integral.
+SIGET es un prototipo web académico desarrollado para gestionar turnos médicos en un centro médico integral.
 
-Permite consultar profesionales, verificar la disponibilidad de horarios y registrar reservas mediante una interfaz web conectada a una API REST desarrollada con Node.js y Express. La persistencia de los datos se realiza mediante SQLite.
+El sistema permite consultar profesionales, verificar la disponibilidad de horarios, registrar reservas y consultar turnos existentes mediante una interfaz web conectada a una API REST. Los datos se almacenan en una base de datos SQLite.
 
 ## Tecnologías utilizadas
 
-- HTML5
-- CSS3
-- JavaScript
-- Node.js
-- Express
-- SQLite
-- better-sqlite3
+- **Frontend:** HTML5, CSS3 y JavaScript.
+- **Backend:** Node.js y Express.
+- **Base de datos:** SQLite.
+- **Acceso a datos:** better-sqlite3.
+- **Control de versiones:** Git y GitHub.
 
-## Funcionalidades implementadas
+## Funcionalidades
 
 - Consulta de profesionales y especialidades.
 - Selección de fechas para solicitar turnos.
-- Generación de horarios en intervalos de 30 minutos, entre las 09:00 y las 16:00.
+- Generación de horarios en intervalos de 30 minutos, desde las 09:00 hasta las 15:30.
 - Consulta de disponibilidad por profesional y fecha.
-- Validación de fechas y datos del paciente.
-- Registro de reservas en SQLite.
+- Validación de fechas y datos ingresados por el paciente.
+- Registro y persistencia de reservas en SQLite.
 - Prevención de reservas duplicadas para un mismo profesional, fecha y horario.
 - Generación de un identificador único para cada reserva.
-- Endpoint para consultar reservas mediante su identificador.
+- Consulta de reservas mediante su identificador.
+- Visualización de los datos de la reserva y manejo de errores.
 
 ## Requisitos
 
@@ -32,6 +31,7 @@ Permite consultar profesionales, verificar la disponibilidad de horarios y regis
 - npm.
 
 ## Instalación y ejecución
+
 
 1. Clonar el repositorio:
 
@@ -44,7 +44,6 @@ Permite consultar profesionales, verificar la disponibilidad de horarios y regis
    ```bash
    cd SIGEGT
    ```
-
 3. Instalar las dependencias:
 
    ```bash
@@ -80,6 +79,10 @@ SIGET/
 ├── css/
 │   └── estilos.css
 ├── docs/
+│   ├── caso-de-uso.md
+│   ├── diagramas.md
+│   ├── pruebas.md
+│   └── requisitos.md
 ├── js/
 │   └── app.js
 ├── .gitignore
@@ -87,20 +90,22 @@ SIGET/
 ├── package.json
 ├── package-lock.json
 ├── reparar-db.js
-└── server.js
+├── server.js
+└── README.md
 ```
 
 ## Estado del proyecto
 
-Prototipo académico en desarrollo. Algunas funcionalidades disponibles en la API todavía no están integradas en la interfaz web.
+Prototipo académico funcional en desarrollo. Cuenta con registro y consulta de reservas, persistencia de datos y validaciones básicas.
 
 ## Consideraciones
 
-SIGET no es un sistema médico listo para producción. Durante las pruebas deben utilizarse datos ficticios. No ingresar información personal o médica real.
+SIGET no es un sistema médico listo para producción. No cuenta con garantías de seguridad, privacidad ni disponibilidad propias de un servicio médico real.
+
+Durante las pruebas deben utilizarse exclusivamente datos ficticios. No ingresar información personal o médica real.
 
 ## Autoría
 
 Proyecto académico desarrollado en el marco de la Tecnicatura en Programación.
 
-**Autor:** Ivann04-rgb# SIGEGT
-Sistema de gestión web desarrollado con Node.js, Express y SQLite.
+**Autor:** Ivann04-rgb
