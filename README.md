@@ -36,7 +36,7 @@ El sistema permite consultar profesionales, verificar la disponibilidad de horar
 1. Clonar el repositorio:
 
    ```bash
-   git clone https://github.com/Ivann04-rgb/SIGEGT.git
+   git clone https://github.com/Ivann04-rgb/SIGET.git
    ```
 
 2. Ingresar al directorio:
